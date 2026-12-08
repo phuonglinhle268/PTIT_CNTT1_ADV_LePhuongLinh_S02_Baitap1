@@ -2,11 +2,11 @@
 
 Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
 
-- Họ tên: ...
-- Lớp: ...
-- Bản Claude Code (`claude --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
+- Họ tên: Lê Phương Linh
+- Lớp: CNTT1
+- Bản Claude Code (`claude --version`): Không dùng trực tiếp (thực hiện qua AI coding agent)
+- Chế độ đã dùng: Hỏi trước (Manual)
+- Ngày làm: 08/12/2026
 
 ## 1. Nhật ký
 
@@ -15,7 +15,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 0 | ... | ... | ... |
+| 0 | Không thấy chỗ hỏng: `todo.js` cài đủ `add`, `list`, `done`, từ chối tên rỗng/khoảng trắng, lưu `todos.json` cạnh `todo.js` | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0`; thử tay `node todo.js done 9` trả mã thoát 1 | Giữ: đúng toàn bộ `HOP_DONG.md` và không có tệp hay gói ngoài phạm vi |
 | 1 | ... | ... | ... |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
@@ -26,7 +26,7 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 0 | ... | ... | ... | ... | ... |
+| 0 | 1 (`todo.js`) | 8 / 8 | 8 / 8 | 1 | 0 |
 | 1 | ... | ... | ... | ... | ... |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
