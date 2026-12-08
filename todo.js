@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'todos.json');
-const USAGE = 'Cách dùng: node todo.js <add "<tên>" | list | done <số> | rename <số> "<tên mới>">';
+const USAGE = 'Cách dùng: node todo.js <add "<tên>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>">';
 
 function fail(message) {
   console.error(message);
@@ -36,6 +36,18 @@ function parseId(raw) {
   return Number(raw);
 }
 
+function isValidDate(str) {
+  if (typeof str !== 'string') return false;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
 function cmdAdd(args) {
   if (args.length === 0) {
     fail('Lỗi: tên việc không được rỗng.');
@@ -44,8 +56,21 @@ function cmdAdd(args) {
   if (!title) {
     fail('Lỗi: tên việc không được rỗng.');
   }
+  let due = null;
+  if (args.length > 1) {
+    if (args[1] !== '--due') {
+      fail('Lỗi: tham số không hợp lệ.');
+    }
+    if (args.length < 3 || !args[2]) {
+      fail('Lỗi: thiếu ngày hạn sau --due.');
+    }
+    if (!isValidDate(args[2])) {
+      fail('Lỗi: ngày hạn không hợp lệ (cần đúng dạng YYYY-MM-DD và là ngày có thật).');
+    }
+    due = args[2];
+  }
   const data = loadData();
-  const task = { id: data.nextId, title, done: false };
+  const task = due ? { id: data.nextId, title, done: false, due } : { id: data.nextId, title, done: false };
   data.todos.push(task);
   data.nextId += 1;
   saveData(data);
@@ -61,7 +86,8 @@ function cmdList() {
   const sorted = [...data.todos].sort((a, b) => a.id - b.id);
   for (const task of sorted) {
     const mark = task.done ? 'x' : ' ';
-    console.log(`#${task.id} [${mark}] ${task.title}`);
+    const duePart = task.due ? ` (hạn ${task.due})` : '';
+    console.log(`#${task.id} [${mark}] ${task.title}${duePart}`);
   }
 }
 
