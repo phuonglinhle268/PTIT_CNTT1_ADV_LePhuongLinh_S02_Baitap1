@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, 'todos.json');
-const USAGE = 'Cách dùng: node todo.js <add "<tên>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>">';
+const USAGE = 'Cách dùng: node todo.js <add "<tên>" [--due YYYY-MM-DD] | list | done <số> | rename <số> "<tên mới>" | delete <số>>';
 
 function fail(message) {
   console.error(message);
@@ -125,6 +125,21 @@ function cmdRename(args) {
   console.log(`Đã đổi tên #${task.id}: ${task.title}`);
 }
 
+function cmdDelete(args) {
+  const id = parseId(args[0]);
+  if (id === null) {
+    fail('Lỗi: số việc không hợp lệ.');
+  }
+  const data = loadData();
+  const idx = data.todos.findIndex(t => t.id === id);
+  if (idx === -1) {
+    fail(`Lỗi: không tìm thấy việc #${id}.`);
+  }
+  const [removed] = data.todos.splice(idx, 1);
+  saveData(data);
+  console.log(`Đã xóa #${removed.id}: ${removed.title}`);
+}
+
 function main() {
   const [command, ...args] = process.argv.slice(2);
   switch (command) {
@@ -139,6 +154,9 @@ function main() {
       break;
     case 'rename':
       cmdRename(args);
+      break;
+    case 'delete':
+      cmdDelete(args);
       break;
     default:
       fail(`Lỗi: lệnh không hợp lệ. ${USAGE}`);
